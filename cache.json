@@ -1,0 +1,18 @@
+{
+  "GET:http://httpbin.org/uuid": {
+    "data": {
+      "uuid": "81dccc61-8a7b-4d6d-ad52-706ebe6e0739"
+    },
+    "status": 200,
+    "headers": {
+      "date": "Thu, 23 Apr 2026 09:29:09 GMT",
+      "content-type": "application/json",
+      "content-length": "53",
+      "connection": "keep-alive",
+      "server": "gunicorn/19.9.0",
+      "access-control-allow-origin": "*",
+      "access-control-allow-credentials": "true"
+    },
+    "timestamp": 1776936549908
+  }
+}

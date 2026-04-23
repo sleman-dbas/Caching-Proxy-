@@ -20,6 +20,8 @@ export class AppController {
     const targetUrl = `${origin}${req.originalUrl}`;
     const cacheKey = `${req.method}:${targetUrl}`;
 
+    console.log(`Proxying request to: ${targetUrl}`);
+
     const cached = this.cacheService.get(cacheKey);
     if (cached) {
       res.set(cached.headers);
@@ -33,7 +35,7 @@ export class AppController {
         this.httpService.request({
           method: req.method as any,
           url: targetUrl,
-          headers: req.headers as any,
+          headers: { 'User-Agent': 'Caching-Proxy/1.0', ...req.headers },
           data: req.body,
         }),
       );
@@ -51,6 +53,7 @@ export class AppController {
       res.set('X-Cache', 'MISS');
       res.status(response.status).send(response.data);
     } catch (error: any) {
+      console.error(`Error proxying to ${targetUrl}:`, error.message);
       if (error.response) {
         res.set(error.response.headers);
         res.set('X-Cache', 'MISS');
